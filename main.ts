@@ -11,13 +11,18 @@ import { join } from "node:path";
 const PUNCHLINE =
   "The Wi-Fi password is taped under the router — which is why the plumber, the babysitter, and the neighbor's kid all stream faster than me.";
 
-// The gate: the file must be UTF-8, 1 to 140 characters TOTAL including
-// the trailing newline. Fail loudly if the limit would be exceeded.
+// The gate: the file must be UTF-8, between MIN_CHARS and MAX_CHARS
+// characters TOTAL including the trailing newline. Fail loudly if the
+// limit would be exceeded — a punchline that does not fit the gate is
+// a bug in this program, not something to trim silently at runtime.
+const MIN_CHARS = 1;
+const MAX_CHARS = 140;
+
 const text = PUNCHLINE + "\n";
 const charCount = Array.from(text).length;
-if (charCount < 1 || charCount > 140) {
+if (charCount < MIN_CHARS || charCount > MAX_CHARS) {
   throw new Error(
-    `entry.txt would be ${charCount} characters including the newline; the gate requires 1–140`,
+    `entry.txt would be ${charCount} characters including the newline; the gate requires ${MIN_CHARS}–${MAX_CHARS}`,
   );
 }
 
